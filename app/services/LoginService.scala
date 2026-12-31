@@ -27,9 +27,9 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class LoginService @Inject() (
-  apiPlatformTestUserConnector: ApiPlatformTestUserConnector,
-  uuidService: UUIDService,
-  dateTimeService: DateTimeService
+    apiPlatformTestUserConnector: ApiPlatformTestUserConnector,
+    uuidService: UUIDService,
+    dateTimeService: DateTimeService
 ) {
 
   def authenticate(login: Login)(implicit hc: HeaderCarrier, ec: ExecutionContext): Future[Session] =
@@ -42,4 +42,5 @@ class LoginService @Inject() (
       lastRequestTimestamp -> dateTimeService.now.toEpochMilli.toString
     )
   )
+
 }

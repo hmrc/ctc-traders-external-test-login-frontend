@@ -75,4 +75,5 @@ class TestUserControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
       redirectLocation(result).value mustEqual routes.LoginController.onPageLoad().url
     }
   }
+
 }

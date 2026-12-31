@@ -27,8 +27,9 @@ class UUIDServiceSpec extends SpecBase {
       "must return a random UUID" in {
         val uuid1 = service.randomUUID
         val uuid2 = service.randomUUID
-        uuid1 must not equal uuid2
+        (uuid1 must not).equal(uuid2)
       }
     }
   }
+
 }

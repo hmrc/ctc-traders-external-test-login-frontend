@@ -27,22 +27,19 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class TestUserController @Inject() (
-  override val messagesApi: MessagesApi,
-  testUserService: TestUserService,
-  messagesControllerComponents: MessagesControllerComponents,
-  view: TestUserView
+    override val messagesApi: MessagesApi,
+    testUserService: TestUserService,
+    messagesControllerComponents: MessagesControllerComponents,
+    view: TestUserView
 )(implicit val ec: ExecutionContext, config: FrontendAppConfig)
     extends FrontendController(messagesControllerComponents)
     with I18nSupport {
 
-  def onPageLoad(): Action[AnyContent] = Action.async {
-    implicit request =>
-      testUserService.createUser(config.services) map (
-        user => Ok(view(user))
-      )
-  }
+  def onPageLoad(): Action[AnyContent] =
+    Action.async(implicit request => testUserService.createUser(config.services).map(user => Ok(view(user))))
 
   def onSubmit(): Action[AnyContent] = Action {
     Redirect(routes.LoginController.onPageLoad())
   }
+
 }

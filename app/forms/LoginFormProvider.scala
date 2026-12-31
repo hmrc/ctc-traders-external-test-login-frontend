@@ -26,8 +26,7 @@ class LoginFormProvider @Inject() extends Mappings {
 
   def apply(): Form[Login] =
     Form(
-      "value" -> login(
-        key => s"login.$key.error.required"
-      )
+      "value" -> login(key => s"login.$key.error.required")
     )
+
 }
