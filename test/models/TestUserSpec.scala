@@ -27,38 +27,35 @@ class TestUserSpec extends SpecBase with ScalaCheckPropertyChecks {
 
     "reads" - {
       "must deserialise" - {
-        "when json is in expected shape" in {
-          forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-            (userId, password) =>
-              val json = Json.parse(s"""
-                  |{
-                  |  "userId" : "$userId",
-                  |  "password" : "$password"
-                  |}
-                  |""".stripMargin)
+        "when json is in expected shape" in
+          forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (userId, password) =>
+            val json = Json.parse(s"""
+                                     |{
+                                     |  "userId" : "$userId",
+                                     |  "password" : "$password"
+                                     |}
+                                     |""".stripMargin)
 
-              val result         = json.validate[TestUser]
-              val expectedResult = TestUser(userId, password)
-              result.get.mustEqual(expectedResult)
+            val result         = json.validate[TestUser]
+            val expectedResult = TestUser(userId, password)
+            result.get.mustEqual(expectedResult)
           }
-        }
       }
 
       "must fail to deserialise" - {
-        "when json is in unexpected shape" in {
-          forAll(Gen.alphaNumStr) {
-            userId =>
-              val json = Json.parse(s"""
-                   |{
-                   |  "userId" : "$userId"
-                   |}
-                   |""".stripMargin)
+        "when json is in unexpected shape" in
+          forAll(Gen.alphaNumStr) { userId =>
+            val json = Json.parse(s"""
+                                     |{
+                                     |  "userId" : "$userId"
+                                     |}
+                                     |""".stripMargin)
 
-              val result = json.validate[TestUser]
-              result.mustBe(a[JsError])
+            val result = json.validate[TestUser]
+            result.mustBe(a[JsError])
           }
-        }
       }
     }
   }
+
 }

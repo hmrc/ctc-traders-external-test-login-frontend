@@ -16,4 +16,9 @@
 
 package models
 
-case class AuthenticatedSession(authBearerToken: String, authorityURI: String, gatewayToken: String, affinityGroup: String)
+case class AuthenticatedSession(
+    authBearerToken: String,
+    authorityURI: String,
+    gatewayToken: String,
+    affinityGroup: String
+)

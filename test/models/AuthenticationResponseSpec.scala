@@ -27,38 +27,35 @@ class AuthenticationResponseSpec extends SpecBase with ScalaCheckPropertyChecks 
 
     "reads" - {
       "must deserialise" - {
-        "when json is in expected shape" in {
-          forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-            (gatewayToken, affinityGroup) =>
-              val json = Json.parse(s"""
-                  |{
-                  |  "gatewayToken" : "$gatewayToken",
-                  |  "affinityGroup" : "$affinityGroup"
-                  |}
-                  |""".stripMargin)
+        "when json is in expected shape" in
+          forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (gatewayToken, affinityGroup) =>
+            val json = Json.parse(s"""
+                                     |{
+                                     |  "gatewayToken" : "$gatewayToken",
+                                     |  "affinityGroup" : "$affinityGroup"
+                                     |}
+                                     |""".stripMargin)
 
-              val result         = json.validate[AuthenticationResponse]
-              val expectedResult = AuthenticationResponse(gatewayToken, affinityGroup)
-              result.get.mustEqual(expectedResult)
+            val result         = json.validate[AuthenticationResponse]
+            val expectedResult = AuthenticationResponse(gatewayToken, affinityGroup)
+            result.get.mustEqual(expectedResult)
           }
-        }
       }
 
       "must fail to deserialise" - {
-        "when json is in unexpected shape" in {
-          forAll(Gen.alphaNumStr) {
-            gatewayToken =>
-              val json = Json.parse(s"""
-                   |{
-                   |  "gatewayToken" : "$gatewayToken"
-                   |}
-                   |""".stripMargin)
+        "when json is in unexpected shape" in
+          forAll(Gen.alphaNumStr) { gatewayToken =>
+            val json = Json.parse(s"""
+                                     |{
+                                     |  "gatewayToken" : "$gatewayToken"
+                                     |}
+                                     |""".stripMargin)
 
-              val result = json.validate[AuthenticationResponse]
-              result.mustBe(a[JsError])
+            val result = json.validate[AuthenticationResponse]
+            result.mustBe(a[JsError])
           }
-        }
       }
     }
   }
+
 }

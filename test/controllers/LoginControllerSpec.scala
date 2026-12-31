@@ -132,4 +132,5 @@ class LoginControllerSpec extends SpecBase with AppWithDefaultMockFixtures {
         view(filledForm)(request, messages).toString
     }
   }
+
 }

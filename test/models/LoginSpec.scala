@@ -25,19 +25,17 @@ class LoginSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "Login" - {
 
-    "must serialise" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (userId, password) =>
-          val login  = Login(userId, password)
-          val result = Json.toJson(login)
-          result mustEqual Json.parse(s"""
-              |{
-              |  "username" : "$userId",
-              |  "password" : "$password"
-              |}
-              |""".stripMargin)
+    "must serialise" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (userId, password) =>
+        val login  = Login(userId, password)
+        val result = Json.toJson(login)
+        result mustEqual Json.parse(s"""
+                                       |{
+                                       |  "username" : "$userId",
+                                       |  "password" : "$password"
+                                       |}
+                                       |""".stripMargin)
       }
-    }
   }
 
 }

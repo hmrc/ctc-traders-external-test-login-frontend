@@ -180,4 +180,5 @@ class ApiPlatformTestUserConnectorSpec extends ItSpecBase with WireMockServerHan
       }
     }
   }
+
 }

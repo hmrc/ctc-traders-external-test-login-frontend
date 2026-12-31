@@ -55,7 +55,8 @@ class LoginServiceSpec extends SpecBase {
   "LoginService" - {
 
     "must propagate LoginFailed exception when authentication fails" in {
-      when(mockApiPlatformTestUserConnector.authenticate(any())(any())).thenReturn(Future.failed(LoginFailedException(userId)))
+      when(mockApiPlatformTestUserConnector.authenticate(any())(any()))
+        .thenReturn(Future.failed(LoginFailedException(userId)))
 
       val service = new LoginService(mockApiPlatformTestUserConnector, mockUUIDService, mockDateTimeService)
 
@@ -69,7 +70,8 @@ class LoginServiceSpec extends SpecBase {
     "must build session when authentication succeeds" in {
       when(mockUUIDService.randomUUID).thenReturn(uuid)
       when(mockDateTimeService.now).thenReturn(dateTime)
-      when(mockApiPlatformTestUserConnector.authenticate(any())(any())).thenReturn(Future.successful(authenticatedSession))
+      when(mockApiPlatformTestUserConnector.authenticate(any())(any()))
+        .thenReturn(Future.successful(authenticatedSession))
 
       val service = new LoginService(mockApiPlatformTestUserConnector, mockUUIDService, mockDateTimeService)
 
@@ -84,4 +86,5 @@ class LoginServiceSpec extends SpecBase {
       )
     }
   }
+
 }

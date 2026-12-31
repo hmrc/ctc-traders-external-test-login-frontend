@@ -37,24 +37,26 @@ trait Formatters {
       Map(key -> value)
   }
 
-  private[mappings] def loginFormatter(requiredKey: String => String, args: Any*): Formatter[Login] = new Formatter[Login] {
+  private[mappings] def loginFormatter(requiredKey: String => String, args: Any*): Formatter[Login] =
+    new Formatter[Login] {
 
-    override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Login] = {
-      def bind(key: String): Either[Seq[FormError], String] =
-        stringFormatter(requiredKey(key), args*).bind(key, data)
+      override def bind(key: String, data: Map[String, String]): Either[Seq[FormError], Login] = {
+        def bind(key: String): Either[Seq[FormError], String] =
+          stringFormatter(requiredKey(key), args*).bind(key, data)
 
-      (bind("userId"), bind("password")) match {
-        case (Right(userId), Right(password))         => Right(Login(userId, password))
-        case (Left(userIdError), Left(passwordError)) => Left(userIdError ++ passwordError)
-        case (Left(userIdError), _)                   => Left(userIdError)
-        case (_, Left(passwordError))                 => Left(passwordError)
+        (bind("userId"), bind("password")) match {
+          case (Right(userId), Right(password))         => Right(Login(userId, password))
+          case (Left(userIdError), Left(passwordError)) => Left(userIdError ++ passwordError)
+          case (Left(userIdError), _)                   => Left(userIdError)
+          case (_, Left(passwordError))                 => Left(passwordError)
+        }
       }
+
+      override def unbind(key: String, value: Login): Map[String, String] =
+        Map(
+          "userId"   -> value.username,
+          "password" -> value.password
+        )
     }
 
-    override def unbind(key: String, value: Login): Map[String, String] =
-      Map(
-        "userId"   -> value.username,
-        "password" -> value.password
-      )
-  }
 }

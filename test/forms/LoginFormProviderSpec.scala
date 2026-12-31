@@ -28,14 +28,12 @@ class LoginFormProviderSpec extends SpecBase with ScalaCheckPropertyChecks {
 
   "LoginFormProvider" - {
 
-    "must bind valid data" in {
-      forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-        (userId, password) =>
-          val result = form.bind(Map("userId" -> userId, "password" -> password))
-          result("userId").value.value mustEqual userId
-          result("password").value.value mustEqual password
+    "must bind valid data" in
+      forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (userId, password) =>
+        val result = form.bind(Map("userId" -> userId, "password" -> password))
+        result("userId").value.value mustEqual userId
+        result("password").value.value mustEqual password
       }
-    }
 
     "must not bind blank user ID" in {
       val result = form.bind(Map("userId" -> "")).apply("userId")
@@ -57,4 +55,5 @@ class LoginFormProviderSpec extends SpecBase with ScalaCheckPropertyChecks {
       result.errors mustEqual Seq(FormError("password", "login.password.error.required"))
     }
   }
+
 }

@@ -50,4 +50,5 @@ class CreateTestUserControllerSpec extends SpecBase with AppWithDefaultMockFixtu
       redirectLocation(result).value mustEqual routes.TestUserController.onPageLoad().url
     }
   }
+
 }

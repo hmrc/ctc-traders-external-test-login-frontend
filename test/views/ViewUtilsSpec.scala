@@ -27,73 +27,62 @@ class ViewUtilsSpec extends SpecBase with AppWithDefaultMockFixtures with ScalaC
     "title" - {
       "must render title" - {
         "when form has errors" - {
-          "and section is defined" in {
-            forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-              (title, section) =>
-                val formProvider   = new LoginFormProvider()
-                val form           = formProvider.apply().bind(Map("userId" -> "", "password" -> ""))
-                val result         = ViewUtils.title(form, title, Some(section))
-                val expectedResult = s"Error: $title - $section - Manage your transit movements - GOV.UK"
-                result.mustBe(expectedResult)
+          "and section is defined" in
+            forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (title, section) =>
+              val formProvider   = new LoginFormProvider()
+              val form           = formProvider.apply().bind(Map("userId" -> "", "password" -> ""))
+              val result         = ViewUtils.title(form, title, Some(section))
+              val expectedResult = s"Error: $title - $section - Manage your transit movements - GOV.UK"
+              result.mustBe(expectedResult)
             }
-          }
 
-          "and section is undefined" in {
-            forAll(Gen.alphaNumStr) {
-              title =>
-                val formProvider   = new LoginFormProvider()
-                val form           = formProvider.apply().bind(Map("userId" -> "", "password" -> ""))
-                val result         = ViewUtils.title(form, title, None)
-                val expectedResult = s"Error: $title - Manage your transit movements - GOV.UK"
-                result.mustBe(expectedResult)
+          "and section is undefined" in
+            forAll(Gen.alphaNumStr) { title =>
+              val formProvider   = new LoginFormProvider()
+              val form           = formProvider.apply().bind(Map("userId" -> "", "password" -> ""))
+              val result         = ViewUtils.title(form, title, None)
+              val expectedResult = s"Error: $title - Manage your transit movements - GOV.UK"
+              result.mustBe(expectedResult)
             }
-          }
         }
 
         "when form doesn't have errors" - {
-          "and section is defined" in {
-            forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-              (title, section) =>
-                val formProvider   = new LoginFormProvider()
-                val form           = formProvider.apply()
-                val result         = ViewUtils.title(form, title, Some(section))
-                val expectedResult = s"$title - $section - Manage your transit movements - GOV.UK"
-                result.mustBe(expectedResult)
+          "and section is defined" in
+            forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (title, section) =>
+              val formProvider   = new LoginFormProvider()
+              val form           = formProvider.apply()
+              val result         = ViewUtils.title(form, title, Some(section))
+              val expectedResult = s"$title - $section - Manage your transit movements - GOV.UK"
+              result.mustBe(expectedResult)
             }
-          }
 
-          "and section is undefined" in {
-            forAll(Gen.alphaNumStr) {
-              title =>
-                val formProvider   = new LoginFormProvider()
-                val form           = formProvider.apply()
-                val result         = ViewUtils.title(form, title, None)
-                val expectedResult = s"$title - Manage your transit movements - GOV.UK"
-                result.mustBe(expectedResult)
+          "and section is undefined" in
+            forAll(Gen.alphaNumStr) { title =>
+              val formProvider   = new LoginFormProvider()
+              val form           = formProvider.apply()
+              val result         = ViewUtils.title(form, title, None)
+              val expectedResult = s"$title - Manage your transit movements - GOV.UK"
+              result.mustBe(expectedResult)
             }
-          }
         }
       }
     }
 
     "titleNoForm" - {
-      "and section is defined" in {
-        forAll(Gen.alphaNumStr, Gen.alphaNumStr) {
-          (title, section) =>
-            val result         = ViewUtils.titleNoForm(title, Some(section))
-            val expectedResult = s"$title - $section - Manage your transit movements - GOV.UK"
-            result.mustBe(expectedResult)
+      "and section is defined" in
+        forAll(Gen.alphaNumStr, Gen.alphaNumStr) { (title, section) =>
+          val result         = ViewUtils.titleNoForm(title, Some(section))
+          val expectedResult = s"$title - $section - Manage your transit movements - GOV.UK"
+          result.mustBe(expectedResult)
         }
-      }
 
-      "and section is undefined" in {
-        forAll(Gen.alphaNumStr) {
-          title =>
-            val result         = ViewUtils.titleNoForm(title, None)
-            val expectedResult = s"$title - Manage your transit movements - GOV.UK"
-            result.mustBe(expectedResult)
+      "and section is undefined" in
+        forAll(Gen.alphaNumStr) { title =>
+          val result         = ViewUtils.titleNoForm(title, None)
+          val expectedResult = s"$title - Manage your transit movements - GOV.UK"
+          result.mustBe(expectedResult)
         }
-      }
     }
   }
+
 }

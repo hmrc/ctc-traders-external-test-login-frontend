@@ -27,4 +27,5 @@ class TestUserService @Inject() (apiPlatformTestUserConnector: ApiPlatformTestUs
 
   def createUser(enrolments: Seq[String])(implicit hc: HeaderCarrier): Future[TestUser] =
     apiPlatformTestUserConnector.createTestUser(enrolments)
+
 }

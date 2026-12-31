@@ -30,33 +30,30 @@ import scala.concurrent.{ExecutionContext, Future}
 
 @Singleton
 class LoginController @Inject() (
-  loginService: LoginService,
-  mcc: MessagesControllerComponents,
-  formProvider: LoginFormProvider,
-  view: LoginView
+    loginService: LoginService,
+    mcc: MessagesControllerComponents,
+    formProvider: LoginFormProvider,
+    view: LoginView
 )(implicit val appConfig: FrontendAppConfig, val ec: ExecutionContext)
     extends FrontendController(mcc) {
 
   private val form: Form[Login] = formProvider()
 
-  def onPageLoad(): Action[AnyContent] = Action {
-    implicit request =>
-      Ok(view(form))
+  def onPageLoad(): Action[AnyContent] = Action(implicit request => Ok(view(form)))
+
+  def onSubmit(): Action[AnyContent] = Action.async { implicit request =>
+    val boundForm = form.bindFromRequest()
+    boundForm
+      .fold(
+        formWithErrors => Future.successful(BadRequest(view(formWithErrors))),
+        login =>
+          loginService
+            .authenticate(login)
+            .map(session => Redirect(appConfig.continueUrl).withSession(session))
+            .recover { case _: LoginFailedException =>
+              Unauthorized(view(boundForm.withError(FormError("value", "login.error.invalid"))))
+            }
+      )
   }
 
-  def onSubmit(): Action[AnyContent] = Action.async {
-    implicit request =>
-      val boundForm = form.bindFromRequest()
-      boundForm
-        .fold(
-          formWithErrors => Future.successful(BadRequest(view(formWithErrors))),
-          login =>
-            loginService.authenticate(login) map {
-              session => Redirect(appConfig.continueUrl).withSession(session)
-            } recover {
-              case _: LoginFailedException =>
-                Unauthorized(view(boundForm.withError(FormError("value", "login.error.invalid"))))
-            }
-        )
-  }
 }

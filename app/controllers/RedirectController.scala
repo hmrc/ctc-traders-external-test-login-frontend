@@ -24,8 +24,8 @@ import javax.inject.Inject
 import scala.concurrent.ExecutionContext
 
 class RedirectController @Inject() (
-  override val messagesApi: MessagesApi,
-  messagesControllerComponents: MessagesControllerComponents
+    override val messagesApi: MessagesApi,
+    messagesControllerComponents: MessagesControllerComponents
 )(implicit val ec: ExecutionContext)
     extends FrontendController(messagesControllerComponents)
     with I18nSupport {
@@ -33,4 +33,5 @@ class RedirectController @Inject() (
   def redirect(): Action[AnyContent] = Action {
     Redirect(routes.CreateTestUserController.onPageLoad())
   }
+
 }

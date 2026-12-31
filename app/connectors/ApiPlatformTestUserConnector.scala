@@ -30,26 +30,23 @@ import javax.inject.Inject
 import scala.concurrent.{ExecutionContext, Future}
 
 class ApiPlatformTestUserConnector @Inject() (
-  http: HttpClientV2,
-  servicesConfig: ServicesConfig
+    http: HttpClientV2,
+    servicesConfig: ServicesConfig
 )(implicit ec: ExecutionContext) {
 
   val serviceUrl: String = servicesConfig.baseUrl("api-platform-test-user")
 
   def createTestUser(enrolments: Seq[String])(implicit hc: HeaderCarrier): Future[TestUser] = {
-    val writes: Writes[Seq[String]] = Writes {
-      x => Json.obj("serviceNames" -> x)
-    }
+    val writes: Writes[Seq[String]] = Writes(x => Json.obj("serviceNames" -> x))
     http
       .post(url"$serviceUrl/organisations")
       .withBody(Json.toJson(enrolments)(writes))
       .execute[HttpResponse]
-      .map {
-        response =>
-          response.status match {
-            case CREATED => response.json.as[TestUser]
-            case _       => throw new RuntimeException(s"Unexpected response code=${response.status} message=${response.body}")
-          }
+      .map { response =>
+        response.status match {
+          case CREATED => response.json.as[TestUser]
+          case _ => throw new RuntimeException(s"Unexpected response code=${response.status} message=${response.body}")
+        }
       }
   }
 
@@ -77,4 +74,5 @@ class ApiPlatformTestUserConnector @Inject() (
         case Left(err) =>
           throw err
       }
+
 }

@@ -28,9 +28,7 @@ class MappingsSpec extends AnyFreeSpec with Matchers with OptionValues with Mapp
 
     val testForm: Form[Login] =
       Form(
-        "value" -> login(
-          x => s"error.$x.required"
-        )
+        "value" -> login(x => s"error.$x.required")
       )
 
     "must bind a valid login" in {
@@ -60,4 +58,5 @@ class MappingsSpec extends AnyFreeSpec with Matchers with OptionValues with Mapp
       result.apply("password").value.value mustEqual "bar"
     }
   }
+
 }
